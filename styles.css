@@ -1,0 +1,140 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #d98fae,#833b59,#d98fae);
+    color: white;
+}
+
+.wrap {
+    width: 100%;
+    padding: 24px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.panel {
+    background: rgba(247, 143, 181, 0.08);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#5e0d2c,#d98fae);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+h1{
+    margin-bottom:8px;
+    font-size:42px;
+}
+
+.small{
+    margin-bottom:18px;
+    opacity:.8;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+
+
+/* CARDS */
+.card{
+    position:relative;
+    height:120px;
+    transform-style:preserve-3d;
+    cursor:pointer;
+}
+
+.face{
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+    backface-visibility:hidden;
+    transition:transform .45s ease;
+}
+
+.front{
+    background:linear-gradient(135deg,#fcf8fb,#e1cbdd);
+    color:#27111d;
+    transform:rotateY(180deg);
+}
+
+.back{
+    background:linear-gradient(135deg,#b64c78,#f799d6);
+}
+
+.card.flipped .front{
+    transform:rotateY(0);
+}
+
+.card.flipped .back{
+    transform:rotateY(180deg);
+}
+
+.card.matched{
+    pointer-events:none;
+}
+
+.card.matched .front{
+    box-shadow:0 0 0 3px #c5224b,
+               0 10px 25px rgba(197, 34, 129, 0.45);
+}
+
+.win{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+    padding:22px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+}
+
+@media(max-width:700px){
+    .card{
+        height:82px;
+    }
+
+    .face{
+        font-size:32px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+}
